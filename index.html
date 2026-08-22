@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>José Adilson: Vigilância Noturna</title>
+<meta name="description" content="Serviço de vigilância noturna e rondas com José Adilson: rondas, acompanhamento seguro até em casa e apoio à vizinhança.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --black: #0A0B08;
+    --panel: #14150F;
+    --panel-line: #26271E;
+    --gold: #C9A227;
+    --gold-bright: #E8C468;
+    --gold-dim: #7A6A32;
+    --cream: #EDE6D3;
+    --muted: #9C9686;
+    --amber: #F2A65A;
+    --danger-quiet: #8C4A3A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: "Work Sans", sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .serif { font-family: "Spectral", serif; }
+  .mono { font-family: "Space Mono", monospace; }
+
+  .container {
+    width: min(1180px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ============ HEADER ============ */
+
+  header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 18px 0;
+    background: rgba(10, 11, 8, 0);
+    transition: background 0.3s ease, border-color 0.3s ease;
+    border-bottom: 1px solid transparent;
+  }
+
+  header.is-scrolled {
+    background: rgba(10, 11, 8, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--panel-line);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-shield {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--gold);
+    border-radius: 4px 4px 16px 16px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold);
+    font-family: "Spectral", serif;
+    font-weight: 700;
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-family: "Spectral", serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--cream);
+  }
+
+  .brand-sub {
+    font-family: "Space Mono", monospace;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .nav-link {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-link:hover { color: var(--gold-bright); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold-bright);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .btn:hover { background: var(--gold); color: var(--black); }
+
+  .btn-solid {
+    background: var(--gold);
+    color: var(--black);
+  }
+
+  .btn-solid:hover { background: var(--gold-bright); }
+
+  .mobile-toggle {
+    display: none;
+    width: 38px; height: 38px;
+    border: 1px solid var(--gold-dim);
+    background: transparent;
+    color: var(--gold);
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: "Space Mono", monospace;
+  }
+
+  .mobile-menu {
+    display: none;
+    margin-top: 16px;
+    padding: 20px;
+    border-top: 1px solid var(--panel-line);
+    background: var(--panel);
+  }
+
+  .mobile-menu.open { display: block; }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ============ HERO ============ */
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 80% 15%, rgba(201,162,39,0.10), transparent 60%),
+      var(--black);
+  }
+
+  .hero-skyline {
+    position: absolute;
+    bottom: 0; left: 0; width: 100%;
+    height: 22vh;
+    min-height: 140px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+    pointer-events: none;
+  }
+
+  .hero-skyline svg { width: 100%; height: 100%; display: block; }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-title {
+    margin-top: 18px;
+    font-size: clamp(38px, 5.2vw, 62px);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .hero-title em {
+    font-style: normal;
+    color: var(--gold-bright);
+  }
+
+  .hero-subtitle {
+    max-width: 520px;
+    margin-top: 22px;
+    color: var(--muted);
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .hero-media {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-media img {
+    width: min(360px, 100%);
+    border-radius: 8px;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+  }
+
+  /* ---- signature: duty status ticker ---- */
+
+  .duty-ticker {
+    margin-top: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border: 1px solid var(--panel-line);
+    background: rgba(20,21,15,0.6);
+  }
+
+  .duty-dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .duty-dot.on {
+    background: var(--amber);
+    box-shadow: 0 0 0 0 rgba(242,166,90,0.6);
+    animation: pulse 1.8s infinite;
+  }
+
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(242,166,90,0.55); }
+    70%  { box-shadow: 0 0 0 10px rgba(242,166,90,0); }
+    100% { box-shadow: 0 0 0 0 rgba(242,166,90,0); }
+  }
+
+  .duty-text {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .duty-text .status {
+    color: var(--gold-bright);
+    font-weight: 700;
+  }
+
+  .duty-sub {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* ============ SECTIONS ============ */
+
+  .section { padding: 110px 0; }
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .section-label .num {
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: var(--gold-dim);
+  }
+
+  .section-title {
+    margin-top: 14px;
+    font-size: clamp(30px, 4vw, 46px);
+    font-weight: 600;
+    line-height: 1.15;
+    max-width: 700px;
+  }
+
+  .section-intro {
+    margin-top: 18px;
+    max-width: 620px;
+    color: var(--muted);
+  }
+
+  /* ---- história / timeline ---- */
+
+  .historia { background: var(--panel); }
+
+  .timeline {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-top: 28px;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .timeline-item .num {
+    position: absolute;
+    top: -14px; left: 0;
+    background: var(--panel);
+    padding-right: 12px;
+    font-family: "Space Mono", monospace;
+    font-size: 12px;
+    color: var(--gold);
+  }
+
+  .timeline-item h3 {
+    font-family: "Spectral", serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .timeline-item p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* ---- serviços ---- */
+
+  .servicos-grid {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--panel-line);
+    border: 1px solid var(--panel-line);
+  }
+
+  .servico-card {
+    background: var(--black);
+    padding: 40px;
+  }
+
+  .servico-card .tag {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .servico-card h3 {
+    font-family: "Spectral", serif;
+    font-weight: 600;
+    font-size: 22px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+
+  .servico-card p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 440px;
+  }
+
+  /* ---- setores / horários ---- */
+
+  .setores { background: var(--panel); }
+
+  .setor-log {
+    margin-top: 50px;
+    border: 1px solid var(--panel-line);
+  }
+
+  .setor-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    padding: 26px 30px;
+    border-bottom: 1px solid var(--panel-line);
+  }
+
+  .setor-row:last-child { border-bottom: none; }
+
+  .setor-row .col-label {
+    font-family: "Space Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+  }
+
+  .setor-row .col-value.serif {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .setor-row .col-value.mono {
+    font-size: 14px;
+    color: var(--cream);
+  }
+
+  .setor-note {
+    margin-top: 22px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ---- contato ---- */
+
+  .contato {
+    position: relative;
+    padding: 120px 0;
+    background: linear-gradient(180deg, var(--black), #0E1006);
+  }
+
+  .contato-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .contato-buttons {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .contato-info {
+    border: 1px solid var(--panel-line);
+    padding: 34px;
+  }
+
+  .contato-info .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--panel-line);
+    font-family: "Space Mono", monospace;
+    font-size: 13px;
+  }
+
+  .contato-info .row:last-child { border-bottom: none; }
+  .contato-info .row span:first-child { color: var(--muted); }
+  .contato-info .row span:last-child { color: var(--gold-bright); text-align: right; }
+
+  /* ============ FOOTER ============ */
+
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ============ REVEAL ============ */
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .duty-dot.on { animation: none; }
+  }
+
+  /* ============ RESPONSIVE ============ */
+
+  @media (max-width: 860px) {
+    .desktop-nav { display: none; }
+    .mobile-toggle { display: flex; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-media { order: -1; }
+    .hero-media img { width: 220px; }
+    .timeline { grid-template-columns: 1fr; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .setor-row { grid-template-columns: 1fr; gap: 10px; }
+    .contato-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-shield">JA</div>
+      <div class="brand-text">
+        <span class="brand-name serif">José Adilson</span>
+        <span class="brand-sub">Vigilância Noturna</span>
+      </div>
+    </div>
+
+    <nav class="desktop-nav">
+      <a class="nav-link" href="#historia">História</a>
+      <a class="nav-link" href="#servicos">Serviços</a>
+      <a class="nav-link" href="#setores">Setores</a>
+      <a class="nav-link" href="#contato">Contato</a>
+      <a class="btn btn-solid" href="https://wa.me/5511950220188?text=Oi%2C%20desejo%20solicitar%20o%20or%C3%A7amento%20e%20detalhes%20do%20servi%C3%A7os%20oferecidos." target="_blank" rel="noopener noreferrer">Pedir orçamento</a>
+    </nav>
+
+    <button class="mobile-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </div>
+
+  <div class="container mobile-menu" id="mobile-menu">
+    <div class="mobile-menu-links">
+      <a class="nav-link" href="#historia">História</a>
+      <a class="nav-link" href="#servicos">Serviços</a>
+      <a class="nav-link" href="#setores">Setores</a>
+      <a class="nav-link" href="#contato">Contato</a>
+      <a class="btn btn-solid" href="https://wa.me/5511950220188?text=Oi%2C%20desejo%20solicitar%20o%20or%C3%A7amento%20e%20detalhes%20do%20servi%C3%A7os%20oferecidos." target="_blank" rel="noopener noreferrer" style="justify-content:center;">Pedir orçamento</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Rondas noturnas · Campinas e Jabaquara</p>
+        <h1 class="serif hero-title">Enquanto o bairro dorme, <em>alguém fica de olho.</em></h1>
+        <p class="hero-subtitle">
+          Vigilância noturna de bairro com rondas, acompanhamento até em casa
+          e apoio rápido para quem mora ou trabalha na região. Feito por quem
+          conhece a rua, não uma central distante.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn btn-solid" href="https://wa.me/5511950220188?text=Oi%2C%20desejo%20solicitar%20o%20or%C3%A7amento%20e%20detalhes%20do%20servi%C3%A7os%20oferecidos." target="_blank" rel="noopener noreferrer">Pedir orçamento no WhatsApp</a>
+          <a class="btn" href="#servicos">Ver serviços</a>
+        </div>
+
+        <div class="duty-ticker">
+          <span class="duty-dot" id="duty-dot"></span>
+          <div>
+            <div class="duty-text mono" id="duty-text">Verificando turno…</div>
+            <div class="duty-sub" id="duty-sub">Setor Campinas · Vila Industrial</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img src="logo-jose-adilson.jpg" alt="Logo José Adilson, Vigilante Noturno, escudo dourado com silhueta de vigilante à noite">
+      </div>
+    </div>
+
+    <div class="hero-skyline" aria-hidden="true">
+      <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+        <rect x="0" y="90" width="60" height="110" fill="#0E1006"/>
+        <rect x="70" y="60" width="45" height="140" fill="#0E1006"/>
+        <rect x="125" y="110" width="70" height="90" fill="#0E1006"/>
+        <rect x="205" y="40" width="50" height="160" fill="#0E1006"/>
+        <rect x="265" y="95" width="55" height="105" fill="#0E1006"/>
+        <rect x="330" y="70" width="40" height="130" fill="#0E1006"/>
+        <rect x="900" y="80" width="50" height="120" fill="#0E1006"/>
+        <rect x="960" y="50" width="60" height="150" fill="#0E1006"/>
+        <rect x="1030" y="100" width="45" height="100" fill="#0E1006"/>
+        <rect x="1090" y="65" width="55" height="135" fill="#0E1006"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- HISTÓRIA -->
+  <section class="section historia" id="historia">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">
+          <span class="num mono">01</span>
+          <span class="eyebrow">A história por trás do escudo</span>
+        </div>
+        <h2 class="serif section-title">De Uauá para São Paulo, carregando duas filhas e uma vontade de recomeçar.</h2>
+        <p class="section-intro">
+          Adilson é de Uauá, no interior da Bahia, um município de poucas
+          oportunidades. Por lá, ganhava a vida vendendo tomate. A vinda para
+          São Paulo, com as duas filhas ainda pequenas, foi em busca de uma
+          vida melhor, e foi na vigilância que ele encontrou seu lugar.
+        </p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="num mono">Uauá, BA</span>
+          <h3 class="serif">Vendedor de tomates</h3>
+          <p>Antes de São Paulo, o trabalho era no interior da Bahia, vendendo tomate em um município com poucas oportunidades.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="num mono">Chegada</span>
+          <h3 class="serif">São Paulo, com as duas filhas</h3>
+          <p>A mudança foi em busca de qualidade de vida melhor. Adilson trouxe as duas filhas, ainda pequenas, para recomeçar na cidade grande.</p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <span class="num mono">10+ anos</span>
+          <h3 class="serif">Mais de uma década de vigilância</h3>
+          <p>Hoje soma mais de dez anos no ramo, com setores em Campinas e no Jabaquara, cuidando das ruas por onde passa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">
+          <span class="num mono">02</span>
+          <span class="eyebrow">O que os guardinhas fazem</span>
+        </div>
+        <h2 class="serif section-title">Além da ronda, um olhar atento para o que a vizinhança precisa.</h2>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="servicos-grid reveal">
+        <div class="servico-card">
+          <span class="tag mono">Rotina</span>
+          <h3 class="serif">Rondas noturnas</h3>
+          <p>Percurso fixo pelo setor durante todo o turno, marcando presença e observando qualquer movimentação fora do comum.</p>
+        </div>
+
+        <div class="servico-card">
+          <span class="tag mono">Sob pedido</span>
+          <h3 class="serif">Acompanhamento até em casa</h3>
+          <p>Saiu tarde do trabalho e não quer descer sozinho no ponto de ônibus? É só pedir, e o guardinha acompanha o trajeto até a porta de casa, sempre que precisar.</p>
+        </div>
+
+        <div class="servico-card">
+          <span class="tag mono">Sob pedido</span>
+          <h3 class="serif">Compra em farmácia</h3>
+          <p>Precisa de remédio e não pode sair? O cliente envia o Pix e o guardinha faz a compra na farmácia mais próxima.</p>
+        </div>
+
+        <div class="servico-card">
+          <span class="tag mono">Emergencial</span>
+          <h3 class="serif">Retirada por incômodo ou roubo</h3>
+          <p>Em casos de roubo, suspeita de roubo, ou incômodo com pessoas em uso de substâncias ilícitas na via, o guardinha pode ser acionado para a retirada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETORES -->
+  <section class="section setores" id="setores">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-label">
+          <span class="num mono">03</span>
+          <span class="eyebrow">Onde e quando</span>
+        </div>
+        <h2 class="serif section-title">Setores atendidos e horário das rondas.</h2>
+      </div>
+
+      <div class="setor-log reveal">
+        <div class="setor-row">
+          <div>
+            <div class="col-label">Setor</div>
+            <div class="col-value serif">Campinas (Vila Industrial)</div>
+          </div>
+          <div>
+            <div class="col-label">Seg a sex</div>
+            <div class="col-value mono">20h às 4h</div>
+          </div>
+          <div>
+            <div class="col-label">Sábado</div>
+            <div class="col-value mono">20h às 2h · Domingo, folga</div>
+          </div>
+        </div>
+
+        <div class="setor-row">
+          <div>
+            <div class="col-label">Setor</div>
+            <div class="col-value serif">Jabaquara</div>
+          </div>
+          <div>
+            <div class="col-label">Seg a sex</div>
+            <div class="col-value mono">20h às 4h</div>
+          </div>
+          <div>
+            <div class="col-label">Sábado</div>
+            <div class="col-value mono">20h às 2h · Domingo, folga</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="setor-note reveal">Há outros setores atendidos além destes dois. Esta lista está sendo atualizada aos poucos.</p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="container contato-grid">
+      <div class="reveal">
+        <div class="eyebrow">Fale com a gente</div>
+        <h2 class="serif section-title" style="margin-top:14px;">Precisa de um guardinha por perto?</h2>
+        <p class="section-intro">
+          Rondas, acompanhamento, compra em farmácia ou uma retirada. Chama
+          no WhatsApp e explica a situação.
+        </p>
+
+        <div class="contato-buttons">
+          <a class="btn btn-solid" href="https://wa.me/5511950220188?text=Oi%2C%20desejo%20solicitar%20o%20or%C3%A7amento%20e%20detalhes%20do%20servi%C3%A7os%20oferecidos." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="contato-info reveal">
+        <div class="row"><span>Responsável</span><span>José Adilson</span></div>
+        <div class="row"><span>Setores</span><span>Campinas · Jabaquara</span></div>
+        <div class="row"><span>Ronda Campinas</span><span>Seg a Sex, 20h às 4h</span></div>
+        <div class="row"><span>Sábado</span><span>20h às 2h</span></div>
+        <div class="row"><span>Domingo</span><span>Folga</span></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container footer-row">
+    <span>© 2026 José Adilson, Vigilância Noturna</span>
+    <span>Feito com atenção, ronda por ronda.</span>
+  </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  // Header ao rolar
+  const header = document.getElementById("site-header");
+  window.addEventListener("scroll", function () {
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
+  });
+
+  // Menu mobile
+  const toggle = document.getElementById("menu-toggle");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  toggle.addEventListener("click", function () {
+    const isOpen = mobileMenu.classList.contains("open");
+    mobileMenu.classList.toggle("open", !isOpen);
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    toggle.textContent = isOpen ? "☰" : "✕";
+  });
+
+  mobileMenu.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      mobileMenu.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.textContent = "☰";
+    });
+  });
+
+  // Animações ao entrar na tela
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(function (el) {
+    observer.observe(el);
+  });
+
+  // ---- Ticker de status do turno (Setor Campinas / Vila Industrial) ----
+  const dutyDot = document.getElementById("duty-dot");
+  const dutyText = document.getElementById("duty-text");
+
+  function updateDutyStatus() {
+    const now = new Date();
+    const day = now.getDay(); // 0 = domingo, 6 = sábado
+    const hour = now.getHours();
+
+    let onDuty = false;
+
+    if (day === 0) {
+      onDuty = false; // domingo é folga
+    } else if (day === 6) {
+      onDuty = (hour >= 20) || (hour < 2); // sábado 20h-2h
+    } else {
+      onDuty = (hour >= 20) || (hour < 4); // seg-sex 20h-4h
+    }
+
+    if (onDuty) {
+      dutyDot.classList.add("on");
+      dutyText.innerHTML = '<span class="status">EM RONDA</span> agora no setor';
+    } else {
+      dutyDot.classList.remove("on");
+      dutyText.innerHTML = 'Fora do horário de ronda · <span class="status">volta às 20h</span>';
+    }
+  }
+
+  updateDutyStatus();
+  setInterval(updateDutyStatus, 60000);
+});
+</script>
+
+</body>
+</html>
